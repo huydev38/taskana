@@ -2,6 +2,7 @@
 
 ### MAVEN WRAPPER ###
 .mvn/wrapper/*jar
+!.mvn/wrapper/maven-wrapper.jar
 
 ### GENERATED ###
 target/
