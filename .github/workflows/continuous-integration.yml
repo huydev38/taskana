@@ -21,7 +21,7 @@ env:
   JAVA_VERSION: '17'
   MAVEN_OPTS: '-Dmaven.repo.local=${{ github.workspace }}/.m2/repository'
   DOCKERHUB_REPOSITORY: 'huydev38/taskana-backend'
-  SONAR_HOST_URL: 'sonar.huydev38.id.vn'
+  SONAR_HOST_URL: 'https://sonar.huydev38.id.vn'
 
 jobs:
   lint_backend:
