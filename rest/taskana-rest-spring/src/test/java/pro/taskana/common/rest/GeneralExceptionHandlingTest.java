@@ -1,8 +1,11 @@
 package pro.taskana.common.rest;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.catchThrowable;
 import static pro.taskana.rest.test.RestHelper.TEMPLATE;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Arrays;
 import java.util.List;
@@ -83,12 +86,7 @@ class GeneralExceptionHandlingTest {
                 List.of(new MalformedQueryParameter("required-permission", "GROU", expectedValues))
                     .toArray(new MalformedQueryParameter[0])));
 
-    assertThatThrownBy(httpCall)
-        .isInstanceOf(BadRequest.class)
-        .extracting(BadRequest.class::cast)
-        .extracting(BadRequest::getResponseBodyAsString)
-        .asString()
-        .contains(objectMapper.writeValueAsString(errorCode));
+    assertErrorPayload(httpCall, errorCode);
   }
 
   @Test
@@ -120,12 +118,7 @@ class GeneralExceptionHandlingTest {
                             "type", "invalid", expectedValuesForQueryParameterType))
                     .toArray(new MalformedQueryParameter[0])));
 
-    assertThatThrownBy(httpCall)
-        .isInstanceOf(BadRequest.class)
-        .extracting(BadRequest.class::cast)
-        .extracting(BadRequest::getResponseBodyAsString)
-        .asString()
-        .contains(objectMapper.writeValueAsString(errorCode));
+    assertErrorPayload(httpCall, errorCode);
   }
 
   @Test
@@ -155,12 +148,7 @@ class GeneralExceptionHandlingTest {
                             "type", "invalid", expectedValuesForQueryParameterType))
                     .toArray(new MalformedQueryParameter[0])));
 
-    assertThatThrownBy(httpCall)
-        .isInstanceOf(BadRequest.class)
-        .extracting(BadRequest.class::cast)
-        .extracting(BadRequest::getResponseBodyAsString)
-        .asString()
-        .contains(objectMapper.writeValueAsString(errorCode));
+    assertErrorPayload(httpCall, errorCode);
   }
 
   @Test
@@ -198,11 +186,17 @@ class GeneralExceptionHandlingTest {
                             expectedValuesForQueryParameterRequiredPermission))
                     .toArray(new MalformedQueryParameter[0])));
 
-    assertThatThrownBy(httpCall)
-        .isInstanceOf(BadRequest.class)
-        .extracting(BadRequest.class::cast)
-        .extracting(BadRequest::getResponseBodyAsString)
-        .asString()
-        .contains(objectMapper.writeValueAsString(errorCode));
+    assertErrorPayload(httpCall, errorCode);
+  }
+
+  private void assertErrorPayload(ThrowingCallable httpCall, ErrorCode errorCode) throws Exception {
+    Throwable throwable = catchThrowable(httpCall);
+    assertThat(throwable).isInstanceOf(BadRequest.class);
+    BadRequest exception = (BadRequest) throwable;
+    JsonNode actualError =
+        objectMapper.readTree(exception.getResponseBodyAsString()).path("error");
+    JsonNode expectedError = objectMapper.readTree(objectMapper.writeValueAsString(errorCode));
+
+    assertThat(actualError).isEqualTo(expectedError);
   }
 }

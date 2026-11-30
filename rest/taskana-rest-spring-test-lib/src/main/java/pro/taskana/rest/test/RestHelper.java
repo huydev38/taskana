@@ -7,7 +7,10 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.hateoas.MediaTypes;
+import org.springframework.hateoas.mediatype.MessageResolver;
+import org.springframework.hateoas.mediatype.hal.DefaultCurieProvider;
 import org.springframework.hateoas.mediatype.hal.HalJacksonModule;
+import org.springframework.hateoas.server.core.DefaultLinkRelationProvider;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.stereotype.Component;
@@ -74,6 +77,11 @@ public class RestHelper {
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
             .configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false)
             .addModule(new HalJacksonModule())
+            .handlerInstantiator(
+                new HalJacksonModule.HalHandlerInstantiator(
+                    new DefaultLinkRelationProvider(),
+                    new DefaultCurieProvider(Collections.emptyMap()),
+                    MessageResolver.DEFAULTS_ONLY))
             .build();
     JacksonJsonHttpMessageConverter converter = new JacksonJsonHttpMessageConverter(mapper);
     converter.setSupportedMediaTypes(Collections.singletonList(MediaTypes.HAL_JSON));

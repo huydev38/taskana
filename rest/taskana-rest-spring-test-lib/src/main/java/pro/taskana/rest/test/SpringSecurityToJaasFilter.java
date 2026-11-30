@@ -11,6 +11,7 @@ import javax.security.auth.Subject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.FactorGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.filter.GenericFilterBean;
@@ -101,8 +102,8 @@ public class SpringSecurityToJaasFilter extends GenericFilterBean {
       LOGGER.debug("Adding roles {} to subject.", authentication.getAuthorities());
     }
 
-    authentication
-        .getAuthorities()
+    authentication.getAuthorities().stream()
+        .filter(grantedAuthority -> !(grantedAuthority instanceof FactorGrantedAuthority))
         .forEach(
             grantedAuthority ->
                 subject.getPrincipals().add(new GroupPrincipal(grantedAuthority.getAuthority())));

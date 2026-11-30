@@ -34,6 +34,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.hateoas.IanaLinkRelations;
+import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -1250,8 +1251,9 @@ class TaskControllerIntTest {
       assertThat((response.getBody()).getContent()).hasSize(5);
       assertThat(response.getBody().getRequiredLink(IanaLinkRelations.LAST).getHref())
           .contains("page=16");
-      assertThat(response.getBody().getContent().iterator().next().getTaskId())
-          .isEqualTo("TKI:000000000000000000000000000000000064");
+      assertThat(
+              response.getBody().getContent().iterator().next().getPrimaryObjRef().getValue())
+          .isEqualTo("11223344");
       assertThat(response.getBody().getLink(IanaLinkRelations.SELF)).isNotNull();
       assertThat(response.getBody().getRequiredLink(IanaLinkRelations.SELF).getHref())
           .endsWith(
@@ -1745,7 +1747,7 @@ class TaskControllerIntTest {
       con.setRequestMethod("POST");
       con.setDoOutput(true);
       con.setRequestProperty("Authorization", RestHelper.encodeUserAndPasswordAsBasicAuth("admin"));
-      con.setRequestProperty("Content-Type", "application/json");
+      con.setRequestProperty("Content-Type", MediaTypes.HAL_JSON_VALUE);
       BufferedWriter out = new BufferedWriter(new OutputStreamWriter(con.getOutputStream(), UTF_8));
       out.write(taskToCreateJson);
       out.flush();
@@ -1765,7 +1767,7 @@ class TaskControllerIntTest {
       con.setRequestMethod("POST");
       con.setDoOutput(true);
       con.setRequestProperty("Authorization", RestHelper.encodeUserAndPasswordAsBasicAuth("admin"));
-      con.setRequestProperty("Content-Type", "application/json");
+      con.setRequestProperty("Content-Type", MediaTypes.HAL_JSON_VALUE);
       out = new BufferedWriter(new OutputStreamWriter(con.getOutputStream(), UTF_8));
       out.write(taskToCreateJson2);
       out.flush();
