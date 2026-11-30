@@ -11,7 +11,7 @@ import org.mockito.InOrder;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.mock.mockito.SpyBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import pro.taskana.rest.test.TaskanaSpringBootTest;
 import pro.taskana.workbasket.api.WorkbasketService;
 import pro.taskana.workbasket.api.models.WorkbasketAccessItem;
@@ -25,9 +25,9 @@ import pro.taskana.workbasket.rest.models.WorkbasketDefinitionRepresentationMode
 class WorkbasketDefinitionRepresentationModelAssemblerTest {
 
   private final WorkbasketDefinitionRepresentationModelAssembler assembler;
-  @SpyBean private WorkbasketService workbasketService;
-  @SpyBean private WorkbasketAccessItemRepresentationModelAssembler accessItemAssembler;
-  @SpyBean private WorkbasketRepresentationModelAssembler workbasketAssembler;
+  @MockitoSpyBean private WorkbasketService workbasketService;
+  @MockitoSpyBean private WorkbasketAccessItemRepresentationModelAssembler accessItemAssembler;
+  @MockitoSpyBean private WorkbasketRepresentationModelAssembler workbasketAssembler;
 
   @Autowired
   WorkbasketDefinitionRepresentationModelAssemblerTest(
