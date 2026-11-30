@@ -1,5 +1,6 @@
 package pro.taskana.example.boot.security;
 
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -124,7 +125,11 @@ public class BootWebSecurityConfigurer {
                 formLogin
                     .loginPage("/login")
                     .failureUrl("/login?error")
-                    .defaultSuccessUrl("/index.html")
+                    .successHandler(
+                        (request, response, authentication) -> {
+                          response.setStatus(HttpServletResponse.SC_FOUND);
+                          response.setHeader("Location", "/");
+                        })
                     .permitAll())
         .logout(
             logout ->

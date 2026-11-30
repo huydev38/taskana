@@ -157,6 +157,10 @@ We use the h2 database in this example.
 
 See `rest/taskana-rest-spring-example-boot` and it dependencies
 
+The example starts with a small English demo dataset: an admin inbox, two review tasks, and
+`admin` / `user` LDAP accounts (each account's password matches its username). These credentials
+are for local demos only; change them before exposing the application publicly.
+
 ### EJB Example
 
 We use a Wildfly Application Server in this example.
