@@ -3,9 +3,9 @@ package pro.taskana.workbasket.rest.assembler;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.server.RepresentationModelAssembler;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import pro.taskana.common.api.exceptions.NotAuthorizedException;
 import pro.taskana.common.api.exceptions.SystemException;
@@ -23,6 +23,7 @@ import pro.taskana.workbasket.rest.models.WorkbasketRepresentationModel;
  * and vice versa.
  */
 @Component
+@NullMarked
 public class WorkbasketRepresentationModelAssembler
     implements RepresentationModelAssembler<Workbasket, WorkbasketRepresentationModel> {
 
@@ -33,9 +34,8 @@ public class WorkbasketRepresentationModelAssembler
     this.workbasketService = workbasketService;
   }
 
-  @NonNull
   @Override
-  public WorkbasketRepresentationModel toModel(@NonNull Workbasket workbasket) {
+  public WorkbasketRepresentationModel toModel(Workbasket workbasket) {
     WorkbasketRepresentationModel repModel = new WorkbasketRepresentationModel();
     repModel.setWorkbasketId(workbasket.getId());
     repModel.setKey(workbasket.getKey());

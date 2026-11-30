@@ -2,7 +2,6 @@ package pro.taskana.common.rest.models;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.springframework.hateoas.RepresentationModel;
-import org.springframework.lang.NonNull;
 
 /** EntityModel for Access Id. */
 public class AccessIdRepresentationModel extends RepresentationModel<AccessIdRepresentationModel> {
@@ -44,7 +43,7 @@ public class AccessIdRepresentationModel extends RepresentationModel<AccessIdRep
   }
 
   @Override
-  public @NonNull String toString() {
+  public String toString() {
     return "AccessIdResource [" + "name=" + this.name + ", accessId=" + this.accessId + "]";
   }
 }

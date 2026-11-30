@@ -4,7 +4,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 import java.util.Collection;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.stereotype.Component;
 import pro.taskana.common.api.exceptions.SystemException;
 import pro.taskana.common.rest.assembler.PagedRepresentationModelAssembler;
@@ -16,15 +16,15 @@ import pro.taskana.spi.history.api.events.task.TaskHistoryCustomField;
 import pro.taskana.spi.history.api.events.task.TaskHistoryEvent;
 
 @Component
+@NullMarked
 public class TaskHistoryEventRepresentationModelAssembler
     implements PagedRepresentationModelAssembler<
         TaskHistoryEvent,
         TaskHistoryEventRepresentationModel,
         TaskHistoryEventPagedRepresentationModel> {
 
-  @NonNull
   @Override
-  public TaskHistoryEventRepresentationModel toModel(@NonNull TaskHistoryEvent historyEvent) {
+  public TaskHistoryEventRepresentationModel toModel(TaskHistoryEvent historyEvent) {
     TaskHistoryEventRepresentationModel repModel = new TaskHistoryEventRepresentationModel();
     repModel.setTaskHistoryId(historyEvent.getId());
     repModel.setBusinessProcessId(historyEvent.getBusinessProcessId());

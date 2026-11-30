@@ -1,9 +1,9 @@
 package pro.taskana.classification.rest.assembler;
 
 import java.util.List;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.server.RepresentationModelAssembler;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import pro.taskana.classification.api.models.Classification;
 import pro.taskana.classification.rest.models.ClassificationDefinitionRepresentationModel;
@@ -11,6 +11,7 @@ import pro.taskana.classification.rest.models.ClassificationRepresentationModel;
 import pro.taskana.common.rest.assembler.CollectionRepresentationModelAssembler;
 
 @Component
+@NullMarked
 public class ClassificationDefinitionRepresentationModelAssembler
     implements RepresentationModelAssembler<
             Classification, ClassificationDefinitionRepresentationModel>,
@@ -28,9 +29,8 @@ public class ClassificationDefinitionRepresentationModelAssembler
   }
 
   @Override
-  @NonNull
   public ClassificationDefinitionRepresentationModel toModel(
-      @NonNull Classification classification) {
+      Classification classification) {
     ClassificationRepresentationModel classificationRepModel =
         classificationAssembler.toModel(classification);
     return new ClassificationDefinitionRepresentationModel(classificationRepModel);

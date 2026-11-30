@@ -2,9 +2,9 @@ package pro.taskana.task.rest.assembler;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.server.RepresentationModelAssembler;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import pro.taskana.classification.rest.assembler.ClassificationSummaryRepresentationModelAssembler;
 import pro.taskana.task.api.TaskService;
@@ -15,6 +15,7 @@ import pro.taskana.task.rest.models.AttachmentRepresentationModel;
 
 /** EntityModel assembler for {@link AttachmentRepresentationModel}. */
 @Component
+@NullMarked
 public class AttachmentRepresentationModelAssembler
     implements RepresentationModelAssembler<Attachment, AttachmentRepresentationModel> {
 
@@ -33,9 +34,8 @@ public class AttachmentRepresentationModelAssembler
     this.objectReferenceAssembler = objectReferenceAssembler;
   }
 
-  @NonNull
   @Override
-  public AttachmentRepresentationModel toModel(@NonNull Attachment attachment) {
+  public AttachmentRepresentationModel toModel(Attachment attachment) {
     AttachmentRepresentationModel repModel = new AttachmentRepresentationModel();
     repModel.setAttachmentId(attachment.getId());
     repModel.setTaskId(attachment.getTaskId());

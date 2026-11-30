@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Stream;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.BeanInstantiationException;
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.core.Ordered;
@@ -21,7 +22,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.lang.NonNull;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -67,6 +67,7 @@ import pro.taskana.workbasket.api.exceptions.WorkbasketNotFoundException;
 /** This class handles TASKANA exceptions. */
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @ControllerAdvice
+@NullMarked
 public class TaskanaRestExceptionHandler extends ResponseEntityExceptionHandler {
 
   public static final String ERROR_KEY_QUERY_MALFORMED = "QUERY_PARAMETER_MALFORMED";
@@ -106,7 +107,7 @@ public class TaskanaRestExceptionHandler extends ResponseEntityExceptionHandler 
           Map.entry(WorkbasketAlreadyExistException.ERROR_KEY, HttpStatus.CONFLICT),
           Map.entry(WorkbasketMarkedForDeletionException.ERROR_KEY, HttpStatus.CONFLICT),
           //
-          Map.entry(ERROR_KEY_PAYLOAD, HttpStatus.PAYLOAD_TOO_LARGE),
+          Map.entry(ERROR_KEY_PAYLOAD, HttpStatus.CONTENT_TOO_LARGE),
           //
           Map.entry(ClassificationInUseException.ERROR_KEY, HttpStatus.LOCKED),
           Map.entry(WorkbasketInUseException.ERROR_KEY, HttpStatus.LOCKED),
@@ -180,12 +181,11 @@ public class TaskanaRestExceptionHandler extends ResponseEntityExceptionHandler 
   }
 
   @Override
-  @NonNull
   protected ResponseEntity<Object> handleMethodArgumentNotValid(
       MethodArgumentNotValidException ex,
-      @NonNull HttpHeaders headers,
-      @NonNull HttpStatusCode status,
-      @NonNull WebRequest request) {
+      HttpHeaders headers,
+      HttpStatusCode status,
+      WebRequest request) {
 
     MalformedQueryParameter[] wrongQueryParameters =
         ex.getBindingResult().getFieldErrors().stream()

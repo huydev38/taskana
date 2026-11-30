@@ -1,16 +1,13 @@
 package pro.taskana.common.rest;
 
-import com.fasterxml.jackson.databind.cfg.HandlerInstantiator;
 import java.sql.SQLException;
 import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.converter.json.SpringHandlerInstantiator;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import pro.taskana.TaskanaConfiguration;
 import pro.taskana.classification.api.ClassificationService;
@@ -98,9 +95,4 @@ public class RestConfiguration {
     return "|";
   }
 
-  // Needed for injection into jackson deserializer.
-  @Bean
-  public HandlerInstantiator handlerInstantiator(ApplicationContext context) {
-    return new SpringHandlerInstantiator(context.getAutowireCapableBeanFactory());
-  }
 }

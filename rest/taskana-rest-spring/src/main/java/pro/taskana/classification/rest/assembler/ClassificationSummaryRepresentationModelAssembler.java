@@ -10,8 +10,8 @@ import static pro.taskana.classification.api.ClassificationCustomField.CUSTOM_7;
 import static pro.taskana.classification.api.ClassificationCustomField.CUSTOM_8;
 
 import java.util.Collection;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import pro.taskana.classification.api.ClassificationService;
 import pro.taskana.classification.api.models.ClassificationSummary;
@@ -23,6 +23,7 @@ import pro.taskana.common.rest.models.PageMetadata;
 
 /** EntityModel assembler for {@link ClassificationSummaryRepresentationModel}. */
 @Component
+@NullMarked
 public class ClassificationSummaryRepresentationModelAssembler
     implements PagedRepresentationModelAssembler<
         ClassificationSummary,
@@ -37,10 +38,9 @@ public class ClassificationSummaryRepresentationModelAssembler
     this.classificationService = classificationService;
   }
 
-  @NonNull
   @Override
   public ClassificationSummaryRepresentationModel toModel(
-      @NonNull ClassificationSummary classificationSummary) {
+      ClassificationSummary classificationSummary) {
     ClassificationSummaryRepresentationModel repModel =
         new ClassificationSummaryRepresentationModel();
     repModel.setClassificationId(classificationSummary.getId());

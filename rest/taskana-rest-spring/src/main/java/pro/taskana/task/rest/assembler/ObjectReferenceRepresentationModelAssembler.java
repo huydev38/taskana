@@ -1,19 +1,19 @@
 package pro.taskana.task.rest.assembler;
 
+import org.jspecify.annotations.NullMarked;
 import org.springframework.hateoas.server.RepresentationModelAssembler;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Controller;
 import pro.taskana.task.api.models.ObjectReference;
 import pro.taskana.task.internal.models.ObjectReferenceImpl;
 import pro.taskana.task.rest.models.ObjectReferenceRepresentationModel;
 
 @Controller
+@NullMarked
 public class ObjectReferenceRepresentationModelAssembler
     implements RepresentationModelAssembler<ObjectReference, ObjectReferenceRepresentationModel> {
 
   @Override
-  @NonNull
-  public ObjectReferenceRepresentationModel toModel(@NonNull ObjectReference entity) {
+  public ObjectReferenceRepresentationModel toModel(ObjectReference entity) {
     ObjectReferenceRepresentationModel repModel = new ObjectReferenceRepresentationModel();
     repModel.setId(entity.getId());
     repModel.setTaskId(entity.getTaskId());

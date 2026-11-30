@@ -10,7 +10,7 @@ import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.stereotype.Component;
 import pro.taskana.common.api.exceptions.InvalidArgumentException;
 import pro.taskana.common.api.exceptions.NotAuthorizedException;
@@ -41,13 +41,13 @@ import pro.taskana.workbasket.api.WorkbasketType;
 
 /** Transforms any {@link Report} into its {@link ReportRepresentationModel}. */
 @Component
+@NullMarked
 public class ReportRepresentationModelAssembler {
 
-  @NonNull
   public ReportRepresentationModel toModel(
-      @NonNull WorkbasketReport report,
-      @NonNull TimeIntervalReportFilterParameter filterParameter,
-      @NonNull TaskTimestamp taskTimestamp)
+      WorkbasketReport report,
+      TimeIntervalReportFilterParameter filterParameter,
+      TaskTimestamp taskTimestamp)
       throws InvalidArgumentException, NotAuthorizedException {
     ReportRepresentationModel resource = toReportResource(report);
     resource.add(
@@ -58,10 +58,9 @@ public class ReportRepresentationModelAssembler {
     return resource;
   }
 
-  @NonNull
   public ReportRepresentationModel toModel(
-      @NonNull WorkbasketPriorityReport report,
-      @NonNull PriorityReportFilterParameter filterParameter,
+      WorkbasketPriorityReport report,
+      PriorityReportFilterParameter filterParameter,
       WorkbasketType[] workbasketTypes,
       PriorityColumnHeaderRepresentationModel[] columnHeaders)
       throws InvalidArgumentException, NotAuthorizedException {
@@ -75,11 +74,10 @@ public class ReportRepresentationModelAssembler {
     return resource;
   }
 
-  @NonNull
   public ReportRepresentationModel toModel(
-      @NonNull ClassificationCategoryReport report,
-      @NonNull TimeIntervalReportFilterParameter filterParameter,
-      @NonNull TaskTimestamp taskTimestamp)
+      ClassificationCategoryReport report,
+      TimeIntervalReportFilterParameter filterParameter,
+      TaskTimestamp taskTimestamp)
       throws NotAuthorizedException, InvalidArgumentException {
     ReportRepresentationModel resource = toReportResource(report);
     resource.add(
@@ -90,11 +88,10 @@ public class ReportRepresentationModelAssembler {
     return resource;
   }
 
-  @NonNull
   public ReportRepresentationModel toModel(
-      @NonNull ClassificationReport report,
-      @NonNull TimeIntervalReportFilterParameter filterParameter,
-      @NonNull TaskTimestamp taskTimestamp)
+      ClassificationReport report,
+      TimeIntervalReportFilterParameter filterParameter,
+      TaskTimestamp taskTimestamp)
       throws NotAuthorizedException, InvalidArgumentException {
     ReportRepresentationModel resource = toReportResource(report);
     resource.add(
@@ -105,11 +102,10 @@ public class ReportRepresentationModelAssembler {
     return resource;
   }
 
-  @NonNull
   public ReportRepresentationModel toModel(
-      @NonNull DetailedClassificationReport report,
-      @NonNull TimeIntervalReportFilterParameter filterParameter,
-      @NonNull TaskTimestamp taskTimestamp)
+      DetailedClassificationReport report,
+      TimeIntervalReportFilterParameter filterParameter,
+      TaskTimestamp taskTimestamp)
       throws NotAuthorizedException, InvalidArgumentException {
     ReportRepresentationModel resource = toReportResource(report);
     resource.add(
@@ -120,12 +116,11 @@ public class ReportRepresentationModelAssembler {
     return resource;
   }
 
-  @NonNull
   public ReportRepresentationModel toModel(
-      @NonNull TaskCustomFieldValueReport report,
-      @NonNull TaskCustomField customField,
-      @NonNull TimeIntervalReportFilterParameter filterParameter,
-      @NonNull TaskTimestamp taskTimestamp)
+      TaskCustomFieldValueReport report,
+      TaskCustomField customField,
+      TimeIntervalReportFilterParameter filterParameter,
+      TaskTimestamp taskTimestamp)
       throws InvalidArgumentException, NotAuthorizedException {
     ReportRepresentationModel resource = toReportResource(report);
     resource.add(
@@ -136,7 +131,6 @@ public class ReportRepresentationModelAssembler {
     return resource;
   }
 
-  @NonNull
   public ReportRepresentationModel toModel(
       TaskStatusReport report,
       List<String> domain,
@@ -153,10 +147,9 @@ public class ReportRepresentationModelAssembler {
     return resource;
   }
 
-  @NonNull
   public ReportRepresentationModel toModel(
-      @NonNull TimestampReport report,
-      @NonNull TimeIntervalReportFilterParameter filterParameter,
+      TimestampReport report,
+      TimeIntervalReportFilterParameter filterParameter,
       TaskTimestamp[] timestamps)
       throws NotAuthorizedException, InvalidArgumentException {
     ReportRepresentationModel resource = toReportResource(report);

@@ -3,9 +3,9 @@ package pro.taskana.classification.rest.assembler;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 import java.util.List;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import pro.taskana.classification.api.ClassificationCustomField;
 import pro.taskana.classification.api.ClassificationService;
@@ -23,6 +23,7 @@ import pro.taskana.common.rest.assembler.CollectionRepresentationModelAssembler;
  * ClassificationRepresentationModel} and vice versa.
  */
 @Component
+@NullMarked
 public class ClassificationRepresentationModelAssembler
     implements CollectionRepresentationModelAssembler<
         Classification,
@@ -36,9 +37,8 @@ public class ClassificationRepresentationModelAssembler
     this.classificationService = classificationService;
   }
 
-  @NonNull
   @Override
-  public ClassificationRepresentationModel toModel(@NonNull Classification classification) {
+  public ClassificationRepresentationModel toModel(Classification classification) {
     ClassificationRepresentationModel repModel = toModelWithoutLinks(classification);
     try {
       repModel.add(

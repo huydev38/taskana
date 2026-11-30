@@ -2,8 +2,8 @@ package pro.taskana.workbasket.rest.assembler;
 
 import java.util.Collection;
 import java.util.List;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import pro.taskana.common.rest.assembler.CollectionRepresentationModelAssembler;
 import pro.taskana.common.rest.assembler.PagedRepresentationModelAssembler;
@@ -18,6 +18,7 @@ import pro.taskana.workbasket.rest.models.WorkbasketSummaryRepresentationModel;
 
 /** EntityModel assembler for {@link WorkbasketSummaryRepresentationModel}. */
 @Component
+@NullMarked
 public class WorkbasketSummaryRepresentationModelAssembler
     implements PagedRepresentationModelAssembler<
             WorkbasketSummary,
@@ -37,10 +38,9 @@ public class WorkbasketSummaryRepresentationModelAssembler
     this.workbasketService = workbasketService;
   }
 
-  @NonNull
   @Override
   public WorkbasketSummaryRepresentationModel toModel(
-      @NonNull WorkbasketSummary workbasketSummary) {
+      WorkbasketSummary workbasketSummary) {
     WorkbasketSummaryRepresentationModel repModel = new WorkbasketSummaryRepresentationModel();
     repModel.setWorkbasketId(workbasketSummary.getId());
     repModel.setKey(workbasketSummary.getKey());

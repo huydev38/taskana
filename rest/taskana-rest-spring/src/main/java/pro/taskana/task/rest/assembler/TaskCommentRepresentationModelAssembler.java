@@ -4,8 +4,8 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 import java.util.List;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import pro.taskana.common.api.exceptions.SystemException;
 import pro.taskana.common.rest.assembler.CollectionRepresentationModelAssembler;
@@ -18,6 +18,7 @@ import pro.taskana.task.rest.models.TaskCommentRepresentationModel;
 
 /** EntityModel assembler for {@link TaskCommentRepresentationModel}. */
 @Component
+@NullMarked
 public class TaskCommentRepresentationModelAssembler
     implements CollectionRepresentationModelAssembler<
         TaskComment, TaskCommentRepresentationModel, TaskCommentCollectionRepresentationModel> {
@@ -29,9 +30,8 @@ public class TaskCommentRepresentationModelAssembler
     this.taskService = taskService;
   }
 
-  @NonNull
   @Override
-  public TaskCommentRepresentationModel toModel(@NonNull TaskComment taskComment) {
+  public TaskCommentRepresentationModel toModel(TaskComment taskComment) {
     TaskCommentRepresentationModel repModel = new TaskCommentRepresentationModel();
     repModel.setTaskCommentId(taskComment.getId());
     repModel.setTaskId(taskComment.getTaskId());

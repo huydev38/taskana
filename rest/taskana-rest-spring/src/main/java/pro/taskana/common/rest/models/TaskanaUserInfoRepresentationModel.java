@@ -4,7 +4,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.hateoas.RepresentationModel;
-import org.springframework.lang.NonNull;
 import pro.taskana.common.api.TaskanaRole;
 
 @Schema(description = "EntityModel class for user information")
@@ -53,7 +52,7 @@ public class TaskanaUserInfoRepresentationModel
   }
 
   @Override
-  public @NonNull String toString() {
+  public String toString() {
     return "TaskanaUserInfoRepresentationModel [userId="
         + userId
         + ", groupIds="

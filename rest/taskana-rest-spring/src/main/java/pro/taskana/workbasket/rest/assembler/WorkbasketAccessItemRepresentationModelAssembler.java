@@ -5,8 +5,8 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 import java.util.Collection;
 import java.util.List;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import pro.taskana.common.rest.assembler.CollectionRepresentationModelAssembler;
 import pro.taskana.common.rest.assembler.PagedRepresentationModelAssembler;
@@ -27,6 +27,7 @@ import pro.taskana.workbasket.rest.models.WorkbasketAccessItemRepresentationMode
  * WorkbasketAccessItemRepresentationModel} and vice versa.
  */
 @Component
+@NullMarked
 public class WorkbasketAccessItemRepresentationModelAssembler
     implements CollectionRepresentationModelAssembler<
             WorkbasketAccessItem,
@@ -44,9 +45,8 @@ public class WorkbasketAccessItemRepresentationModelAssembler
     this.workbasketService = workbasketService;
   }
 
-  @NonNull
   @Override
-  public WorkbasketAccessItemRepresentationModel toModel(@NonNull WorkbasketAccessItem wbAccItem) {
+  public WorkbasketAccessItemRepresentationModel toModel(WorkbasketAccessItem wbAccItem) {
     WorkbasketAccessItemRepresentationModel repModel =
         new WorkbasketAccessItemRepresentationModel();
     repModel.setAccessId(wbAccItem.getAccessId());

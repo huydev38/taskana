@@ -4,8 +4,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import pro.taskana.common.api.exceptions.NotAuthorizedException;
 import pro.taskana.common.api.exceptions.SystemException;
@@ -26,6 +26,7 @@ import pro.taskana.workbasket.rest.models.WorkbasketRepresentationModel;
  * all additional information about that workbasket.
  */
 @Component
+@NullMarked
 public class WorkbasketDefinitionRepresentationModelAssembler
     implements CollectionRepresentationModelAssembler<
         Workbasket,
@@ -46,8 +47,7 @@ public class WorkbasketDefinitionRepresentationModelAssembler
     this.workbasketAssembler = workbasketAssembler;
   }
 
-  @NonNull
-  public WorkbasketDefinitionRepresentationModel toModel(@NonNull Workbasket workbasket) {
+  public WorkbasketDefinitionRepresentationModel toModel(Workbasket workbasket) {
     WorkbasketRepresentationModel basket = workbasketAssembler.toModel(workbasket);
     Collection<WorkbasketAccessItemRepresentationModel> authorizations;
     Set<String> distroTargets;

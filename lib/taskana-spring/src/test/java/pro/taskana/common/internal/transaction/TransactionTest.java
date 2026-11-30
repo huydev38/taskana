@@ -15,12 +15,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
-import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.annotation.DirtiesContext.ClassMode;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.web.client.RestTemplate;
 import pro.taskana.task.api.TaskService;
 
 /** TODO. */
@@ -34,7 +34,7 @@ class TransactionTest {
 
   @Autowired TaskService taskService;
   @LocalServerPort int port;
-  @Autowired private TestRestTemplate restTemplate;
+  private final RestTemplate restTemplate = new RestTemplate();
 
   @BeforeEach
   void init() throws Exception {

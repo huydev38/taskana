@@ -2,8 +2,8 @@ package pro.taskana.task.rest.assembler;
 
 import java.util.Collection;
 import java.util.List;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import pro.taskana.classification.rest.assembler.ClassificationSummaryRepresentationModelAssembler;
 import pro.taskana.common.rest.assembler.CollectionRepresentationModelAssembler;
@@ -21,6 +21,7 @@ import pro.taskana.workbasket.rest.assembler.WorkbasketSummaryRepresentationMode
 
 /** EntityModel assembler for {@link TaskSummaryRepresentationModel}. */
 @Component
+@NullMarked
 public class TaskSummaryRepresentationModelAssembler
     implements PagedRepresentationModelAssembler<
             TaskSummary, TaskSummaryRepresentationModel, TaskSummaryPagedRepresentationModel>,
@@ -47,9 +48,8 @@ public class TaskSummaryRepresentationModelAssembler
     this.taskService = taskService;
   }
 
-  @NonNull
   @Override
-  public TaskSummaryRepresentationModel toModel(@NonNull TaskSummary taskSummary) {
+  public TaskSummaryRepresentationModel toModel(TaskSummary taskSummary) {
     TaskSummaryRepresentationModel repModel = new TaskSummaryRepresentationModel();
     repModel.setTaskId(taskSummary.getId());
     repModel.setExternalId(taskSummary.getExternalId());
